@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MK CRM 1.0</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/styles.css" />
+  </head>
+  <body>
+    <div id="appRoot">
+      <div class="crm-app" id="crmApp" hidden>
+        <div class="crm-content" id="crmContent">
+          <header class="crm-header" id="crmHeader">
+            <div class="header-left">
+              <a href="index.html" class="header-logo" id="homeLink" aria-label="На главную">
+                MK <span class="header-logo__accent">CRM</span>
+                <span class="header-logo__version">1.0</span>
+              </a>
+              <div class="header-account" id="accountArea" hidden>
+                <button class="account-chip" id="accountMenuButton" type="button">
+                  <span class="account-chip__emoji" id="accountEmoji">👤</span>
+                  <span class="account-chip__name" id="accountName">—</span>
+                </button>
+                <div class="account-menu" id="accountMenu" hidden>
+                  <span class="account-menu__email" id="accountEmail">—</span>
+                  <button type="button" class="account-menu__logout" id="logoutButton">Выйти</button>
+                </div>
+              </div>
+            </div>
+            <div class="header-center">
+              <div class="clock-display" id="headerClock" aria-live="polite">
+                <span class="clock-display__time" id="headerClockTime">00:00</span>
+                <span class="clock-display__date" id="headerClockDate">—</span>
+              </div>
+            </div>
+            <div class="header-right">
+              <label class="search-field search-field--global">
+                <span class="search-field__icon" aria-hidden="true">🔍</span>
+                <span class="visually-hidden">Поиск по заявкам</span>
+                <input
+                  type="search"
+                  id="globalSearch"
+                  name="globalSearch"
+                  placeholder="Поиск по телефону, ФИО, договору или адресу"
+                  autocomplete="off"
+                />
+              </label>
+            </div>
+          </header>
+
+          <main class="crm-layout" id="boardView">
+            <section class="board" id="board" aria-label="Активные заявки">
+              <div class="board__columns">
+                <article class="board__column" data-stage="new" data-stage-label="Новая">
+                  <header class="board__column-header">
+                    <h2 class="board__column-title">Новая</h2>
+                    <span class="board__column-count" data-stage-count="new">0</span>
+                  </header>
+                  <div class="board__list" data-stage-list="new" data-empty="Нет новых заявок."></div>
+                </article>
+                <article class="board__column" data-stage="docs" data-stage-label="Подготовка документов">
+                  <header class="board__column-header">
+                    <h2 class="board__column-title">Подготовка документов</h2>
+                    <span class="board__column-count" data-stage-count="docs">0</span>
+                  </header>
+                  <div class="board__list" data-stage-list="docs" data-empty="Нет заявок в подготовке."></div>
+                </article>
+                <article class="board__column" data-stage="payment" data-stage-label="Оплата">
+                  <header class="board__column-header">
+                    <h2 class="board__column-title">Оплата</h2>
+                    <span class="board__column-count" data-stage-count="payment">0</span>
+                  </header>
+                  <div class="board__list" data-stage-list="payment" data-empty="Нет заявок в оплате."></div>
+                </article>
+                <article class="board__column" data-stage="work" data-stage-label="В работе">
+                  <header class="board__column-header">
+                    <h2 class="board__column-title">В работе</h2>
+                    <span class="board__column-count" data-stage-count="work">0</span>
+                  </header>
+                  <div class="board__list" data-stage-list="work" data-empty="Нет заявок в работе."></div>
+                </article>
+                <article class="board__column" data-stage="finish" data-stage-label="Завершение">
+                  <header class="board__column-header">
+                    <h2 class="board__column-title">Завершение</h2>
+                    <span class="board__column-count" data-stage-count="finish">0</span>
+                  </header>
+                  <div class="board__list" data-stage-list="finish" data-empty="Нет заявок на завершении."></div>
+                </article>
+              </div>
+            </section>
+          </main>
+        </div>
+
+        <aside class="sidebar sidebar--right" id="sidebar" aria-label="Панель управления">
+          <div class="sidebar__inner">
+            <div class="sidebar__section sidebar__section--calendar">
+              <div class="sidebar__section-heading">
+                <span class="sidebar__icon" aria-hidden="true">📆</span>
+                <span class="sidebar__label">График</span>
+                <div class="sidebar__calendar-controls">
+                  <button class="calendar-nav" type="button" id="calendarPrev" aria-label="Предыдущий месяц">
+                    ‹
+                  </button>
+                  <span class="sidebar__calendar-title" id="calendarTitle"></span>
+                  <button class="calendar-nav" type="button" id="calendarNext" aria-label="Следующий месяц">
+                    ›
+                  </button>
+                </div>
+              </div>
+              <div class="sidebar-calendar">
+                <div class="calendar-weekdays">
+                  <span>Пн</span>
+                  <span>Вт</span>
+                  <span>Ср</span>
+                  <span>Чт</span>
+                  <span>Пт</span>
+                  <span>Сб</span>
+                  <span>Вс</span>
+                </div>
+                <div class="calendar-grid" id="calendarGrid"></div>
+              </div>
+              <p class="calendar-hint">Клик по дате — список заявок или создание новой.</p>
+            </div>
+
+            <div class="sidebar__section sidebar__section--actions">
+              <button class="sidebar__primary-action" id="sidebarNewTask" type="button" aria-label="Новая заявка">
+                <span class="sidebar__icon" aria-hidden="true">➕</span>
+                <span class="sidebar__label">Новая заявка</span>
+              </button>
+              <button class="sidebar__nav-btn" id="sidebarCompactToggle" type="button" aria-label="Компактный вид">
+                <span class="sidebar__icon" aria-hidden="true">🗂️</span>
+                <span class="sidebar__label">Компактные карточки</span>
+              </button>
+              <button
+                class="sidebar__nav-btn sidebar__nav-btn--attention"
+                id="attentionButton"
+                type="button"
+                hidden
+                aria-label="Заявки, требующие внимания"
+              >
+                <span class="sidebar__icon" aria-hidden="true">⚡</span>
+                <span class="sidebar__label">Требует внимания</span>
+                <span class="sidebar__count" id="attentionCount"></span>
+              </button>
+            </div>
+
+            <nav class="sidebar__section sidebar__section--folders" aria-label="Папки заявок">
+              <button class="sidebar__nav-btn" id="completedToggle" type="button" data-folder="completed">
+                <span class="sidebar__icon" aria-hidden="true">✅</span>
+                <span class="sidebar__label">Выполненные</span>
+                <span class="sidebar__count" id="completedCount">0</span>
+              </button>
+              <button class="sidebar__nav-btn" id="refusedToggle" type="button" data-folder="refused">
+                <span class="sidebar__icon" aria-hidden="true">🚫</span>
+                <span class="sidebar__label">Отказы</span>
+                <span class="sidebar__count" id="refusedCount">0</span>
+              </button>
+              <button class="sidebar__nav-btn" id="archiveToggle" type="button" data-folder="archive">
+                <span class="sidebar__icon" aria-hidden="true">📁</span>
+                <span class="sidebar__label">Архив</span>
+                <span class="sidebar__count" id="archiveCount">0</span>
+              </button>
+              <button class="sidebar__nav-btn" id="deletedToggle" type="button" data-folder="deleted">
+                <span class="sidebar__icon" aria-hidden="true">🗑️</span>
+                <span class="sidebar__label">Удаленные</span>
+                <span class="sidebar__count" id="deletedCount">0</span>
+              </button>
+            </nav>
+
+            <div class="sidebar__section sidebar__section--prefs">
+              <label class="sidebar-switch">
+                <input type="checkbox" id="sidebarPinSwitch" />
+                <span class="sidebar-switch__track"></span>
+                <span class="sidebar-switch__label">Фиксировать панель</span>
+              </label>
+              <label class="sidebar-switch">
+                <input type="checkbox" id="themeSwitch" />
+                <span class="sidebar-switch__track"></span>
+                <span class="sidebar-switch__label">Светлая тема</span>
+              </label>
+              <button class="sidebar__nav-btn" id="settingsButton" type="button">
+                <span class="sidebar__icon" aria-hidden="true">⚙️</span>
+                <span class="sidebar__label">Настройки</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <dialog class="modal" id="leadModal">
+      <form class="modal__content" id="leadForm">
+        <header class="modal__header">
+          <div>
+            <h1 class="modal__title">Заявка «Манго-Климат»</h1>
+            <p class="modal__subtitle">Заполните данные клиента и оборудования, чтобы зафиксировать заявку.</p>
+          </div>
+          <button class="modal__close" id="modalCloseButton" type="button" aria-label="Закрыть окно">✕</button>
+        </header>
+
+        <section class="modal__section" aria-labelledby="contactInfoTitle">
+          <div class="section-title">
+            <h2 id="contactInfoTitle">Контактные данные</h2>
+            <label class="toggle vip-toggle">
+              <input type="checkbox" id="vipClient" />
+              <span>VIP клиент</span>
+            </label>
+          </div>
+          <div class="field-grid">
+            <label class="field">
+              <span>ФИО</span>
+              <input type="text" id="clientName" name="clientName" required />
+            </label>
+            <label class="field">
+              <span>Электронная почта</span>
+              <input type="email" id="clientEmail" name="clientEmail" placeholder="name@example.com" />
+            </label>
+            <label class="field">
+              <span>Телефон</span>
+              <input type="tel" id="clientPhone" name="clientPhone" placeholder="+7 (___) ___-__-__" required />
+            </label>
+            <label class="field">
+              <span>Предпочитаемый мессенджер</span>
+              <select id="preferredMessenger" name="preferredMessenger">
+                <option value="">Не указано</option>
+                <option>WhatsApp</option>
+                <option>Telegram</option>
+                <option>Viber</option>
+                <option>Звонок</option>
+                <option>Другое</option>
+              </select>
+            </label>
+            <label class="field vip-card" id="vipCardField" hidden>
+              <span>VIP — последние 4 цифры карты</span>
+              <input type="text" id="vipCardLast4" name="vipCardLast4" inputmode="numeric" maxlength="4" placeholder="1234" disabled />
+            </label>
+          </div>
+
+          <div class="additional-contacts">
+            <div class="section-subtitle">Дополнительные контакты</div>
+            <div id="additionalContactsContainer"></div>
+            <button class="ghost-btn" type="button" id="addAdditionalContact">+ Добавить контакт</button>
+          </div>
+        </section>
+
+        <section class="modal__section" aria-labelledby="equipmentInfoTitle">
+          <div class="section-title">
+            <h2 id="equipmentInfoTitle">Оборудование</h2>
+          </div>
+          <div class="field-grid">
+            <label class="field">
+              <span>Тип объекта</span>
+              <select id="objectType" name="objectType">
+                <option>Квартира</option>
+                <option>Дом</option>
+                <option>Офис</option>
+                <option>Производство</option>
+                <option>Коммерческое</option>
+                <option>Другое</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Площадь (м²)</span>
+              <input type="number" id="objectArea" name="objectArea" min="0" step="0.1" />
+            </label>
+            <label class="field field--double">
+              <span>Кондиционер</span>
+              <div class="field-inline">
+                <input type="text" id="acModel" name="acModel" placeholder="Модель" />
+                <input type="text" id="acPower" name="acPower" placeholder="Мощность" />
+              </div>
+            </label>
+            <label class="field">
+              <span>Тип кондиционера</span>
+              <select id="acType" name="acType">
+                <option>Бытовой</option>
+                <option>Мульти-сплит</option>
+                <option>Канальный</option>
+                <option>Кассетный</option>
+                <option>Другое</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Стоимость оборудования</span>
+              <input type="text" id="equipmentCost" name="equipmentCost" placeholder="₽" />
+            </label>
+            <label class="field">
+              <span>Стоимость монтажа</span>
+              <input type="text" id="installationCost" name="installationCost" placeholder="₽ или По АВР" />
+            </label>
+          </div>
+          <fieldset class="field field--full">
+            <legend>Способ оплаты</legend>
+            <div class="payment-options">
+              <label><input type="checkbox" name="paymentMethod" value="Нал" /> Нал</label>
+              <label><input type="checkbox" name="paymentMethod" value="Безнал" /> Безнал</label>
+              <label><input type="checkbox" name="paymentMethod" value="Терминал" /> Терминал</label>
+              <label><input type="checkbox" name="paymentMethod" value="Карта" /> Карта</label>
+              <label><input type="checkbox" name="paymentMethod" value="СБП" /> СБП</label>
+              <label><input type="checkbox" name="paymentMethod" value="Другое" /> Другое</label>
+            </div>
+          </fieldset>
+        </section>
+
+        <section class="modal__section" aria-labelledby="addressInfoTitle">
+          <div class="section-title">
+            <h2 id="addressInfoTitle">Адрес доставки и монтажа</h2>
+          </div>
+          <div class="field-grid">
+            <label class="field field--full">
+              <span>Адрес</span>
+              <input type="text" id="deliveryAddress" name="deliveryAddress" placeholder="Город, улица, дом" />
+            </label>
+            <label class="field">
+              <span>Подъезд / домофон</span>
+              <input type="text" id="entranceInfo" name="entranceInfo" />
+            </label>
+            <label class="field">
+              <span>Этаж</span>
+              <input type="number" id="floor" name="floor" min="0" />
+            </label>
+            <label class="field">
+              <span>Лифт</span>
+              <select id="hasElevator" name="hasElevator">
+                <option value="">Не указано</option>
+                <option>Да</option>
+                <option>Нет</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Контакт на месте — телефон</span>
+              <input type="tel" id="onsitePhone" name="onsitePhone" placeholder="+7 (___) ___-__-__" />
+            </label>
+            <label class="field">
+              <span>Контакт на месте — имя и роль</span>
+              <input type="text" id="onsiteContact" name="onsiteContact" placeholder="Имя, кем приходится" />
+            </label>
+          </div>
+        </section>
+
+        <section class="modal__section" aria-labelledby="scheduleTitle">
+          <div class="section-title">
+            <h2 id="scheduleTitle">Дата доставки и монтажа</h2>
+          </div>
+          <div class="field-grid">
+            <label class="field field--full">
+              <span>Назначенная дата и время</span>
+              <input type="datetime-local" id="deliveryAndInstallation" name="deliveryAndInstallation" />
+            </label>
+          </div>
+        </section>
+
+        <section class="modal__section" aria-labelledby="commentTitle">
+          <div class="section-title">
+            <h2 id="commentTitle">Комментарий к заявке</h2>
+          </div>
+          <label class="field field--full">
+            <span>Заметки для команды</span>
+            <textarea id="orderComment" name="orderComment" rows="3" placeholder="Добавьте детали, которые важно учесть"></textarea>
+          </label>
+        </section>
+
+        <section class="modal__section" aria-labelledby="mediaInfoTitle">
+          <div class="section-title">
+            <h2 id="mediaInfoTitle">Материалы от клиента</h2>
+          </div>
+          <div class="field-grid">
+            <label class="field field--full">
+              <span>Фото / видео / проект</span>
+              <input type="file" id="clientMedia" name="clientMedia" multiple accept="image/*,video/*,.pdf" />
+            </label>
+            <div class="upload-hint">
+              Можно добавить файлы с визуализацией или проектной документацией — мы сохраним названия для быстрой навигации.
+            </div>
+          </div>
+        </section>
+
+        <section class="modal__section" aria-labelledby="sourceInfoTitle">
+          <div class="section-title">
+            <h2 id="sourceInfoTitle">Источник обращения и документы</h2>
+          </div>
+          <div class="field-grid">
+            <label class="field">
+              <span>Источник обращения</span>
+              <select id="leadSource" name="leadSource">
+                <option>Реклама Яндекс</option>
+                <option>Сарафан</option>
+                <option>Авито</option>
+                <option>ВКонтакте</option>
+                <option>Сайт</option>
+                <option>Другое</option>
+              </select>
+            </label>
+            <fieldset class="field">
+              <legend>Напоминание о сервисе</legend>
+              <div class="reminder-options">
+                <label><input type="checkbox" name="serviceReminder" value="6" /> 6 мес</label>
+                <label><input type="checkbox" name="serviceReminder" value="9" /> 9 мес</label>
+                <label><input type="checkbox" name="serviceReminder" value="12" /> 12 мес</label>
+              </div>
+            </fieldset>
+            <label class="field field--full">
+              <span>№ договора / КП / акт / счет</span>
+              <input type="text" id="documentsNumber" name="documentsNumber" />
+            </label>
+            <label class="field">
+              <span>Статус заявки</span>
+              <select id="leadStatus" name="leadStatus"></select>
+            </label>
+          </div>
+        </section>
+
+        <footer class="modal__footer">
+          <button class="ghost-btn" type="button" id="cancelButton">Отмена</button>
+          <button class="primary-btn" type="submit" id="saveButton">Сохранить заявку</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog class="modal folder-modal" id="folderModal">
+      <form class="modal__content folder-modal__content" method="dialog">
+        <header class="modal__header folder-modal__header">
+          <div>
+            <h2 class="modal__title" id="folderModalTitle">Заявки</h2>
+            <p class="modal__subtitle" id="folderModalSubtitle"></p>
+          </div>
+          <button class="modal__close" id="folderModalClose" type="button" aria-label="Закрыть">✕</button>
+        </header>
+        <section class="modal__section folder-modal__section">
+          <div class="folder-modal__list" id="folderModalList"></div>
+        </section>
+      </form>
+    </dialog>
+
+    <dialog class="modal settings-modal" id="settingsModal">
+      <form class="modal__content settings-modal__content" id="settingsForm">
+        <header class="modal__header settings-modal__header">
+          <div>
+            <h2 class="modal__title">Настройки CRM</h2>
+            <p class="modal__subtitle">Добавляйте собственные статусы и управляйте темой оформления.</p>
+          </div>
+          <button class="modal__close" id="settingsCloseButton" type="button" aria-label="Закрыть">✕</button>
+        </header>
+        <section class="modal__section settings-modal__section">
+          <h3 class="settings-modal__heading">Статусы заявок</h3>
+          <div class="settings-statuses" id="settingsStatuses"></div>
+          <div class="settings-statuses__add">
+            <input type="text" id="newStatusInput" placeholder="Новый статус" />
+            <button class="ghost-btn" type="button" id="addStatusButton">Добавить</button>
+          </div>
+        </section>
+        <section class="modal__section settings-modal__section">
+          <h3 class="settings-modal__heading">Тема интерфейса</h3>
+          <label class="sidebar-switch sidebar-switch--inline">
+            <input type="checkbox" id="settingsThemeSwitch" />
+            <span class="sidebar-switch__track"></span>
+            <span class="sidebar-switch__label">Использовать светлую тему</span>
+          </label>
+        </section>
+        <footer class="modal__footer">
+          <button class="ghost-btn" type="button" id="settingsCancelButton">Отмена</button>
+          <button class="primary-btn" type="submit">Сохранить</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <template id="additionalContactTemplate">
+      <div class="additional-contact">
+        <div class="field-grid">
+          <label class="field">
+            <span>Телефон</span>
+            <input type="tel" name="additionalPhone" placeholder="+7 (___) ___-__-__" />
+          </label>
+          <label class="field">
+            <span>ФИО</span>
+            <input type="text" name="additionalName" placeholder="ФИО контактного лица" />
+          </label>
+          <label class="field">
+            <span>Кем приходится</span>
+            <input type="text" name="additionalRelation" placeholder="Например: жена, партнер" />
+          </label>
+        </div>
+        <button class="ghost-btn ghost-btn--danger" type="button">Удалить контакт</button>
+      </div>
+    </template>
+
+    <template id="orderCardTemplate">
+      <article class="order-card" draggable="true">
+        <header class="order-card__header">
+          <div class="order-card__info">
+            <h3 class="order-card__client"></h3>
+            <span class="order-card__phone"></span>
+          </div>
+          <div class="order-card__meta">
+            <span class="order-card__status"></span>
+            <button class="order-card__menu-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+              ⚙️
+            </button>
+            <div class="order-card__menu" hidden>
+              <button type="button" data-action="edit">Редактировать</button>
+              <button type="button" data-action="duplicate">Дублировать</button>
+              <button type="button" data-action="complete">Отметить завершенной</button>
+              <button type="button" data-action="archive">В архив</button>
+              <button type="button" data-action="export">Выгрузить</button>
+              <button type="button" data-action="delete" class="danger">Удалить</button>
+            </div>
+          </div>
+        </header>
+        <div class="order-card__details-row">
+          <span class="order-card__date"></span>
+        </div>
+        <footer class="order-card__footer">
+          <button type="button" class="order-card__toggle">Развернуть</button>
+        </footer>
+        <section class="order-card__details" hidden></section>
+      </article>
+    </template>
+
+    <script src="assets/scripts/java.js" type="module"></script>
+  </body>
+</html>

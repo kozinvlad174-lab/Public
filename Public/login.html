@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Вход в MK CRM 1.0</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/styles.css" />
+  </head>
+  <body>
+    <div id="appRoot">
+      <section class="auth-screen" id="authScreen" aria-labelledby="authTitle">
+        <div class="auth-card">
+          <div class="auth-card__branding">
+            <span class="auth-card__logo">MK <span>CRM</span> 1.0</span>
+            <p class="auth-card__subtitle">Войдите, чтобы управлять заявками и графиком.</p>
+          </div>
+          <div class="auth-tabs" role="tablist">
+            <button class="auth-tab auth-tab--active" type="button" data-mode="login" role="tab">
+              Вход
+            </button>
+            <button class="auth-tab" type="button" data-mode="register" role="tab">
+              Регистрация
+            </button>
+          </div>
+          <form class="auth-form" id="authForm" novalidate>
+            <div class="auth-form__group auth-form__group--name" id="authNameGroup">
+              <label for="authName">ФИО</label>
+              <input type="text" id="authName" name="name" autocomplete="name" placeholder="Иванов Иван" />
+            </div>
+            <div class="auth-form__group auth-form__group--phone" id="authPhoneGroup">
+              <label for="authPhone">Телефон</label>
+              <input
+                type="tel"
+                id="authPhone"
+                name="phone"
+                autocomplete="tel"
+                placeholder="+7 (___) ___-__-__"
+              />
+            </div>
+            <div class="auth-form__group">
+              <label for="authEmail">Email</label>
+              <input
+                type="email"
+                id="authEmail"
+                name="email"
+                autocomplete="email"
+                placeholder="admin@ya.ru"
+                required
+              />
+            </div>
+            <div class="auth-form__group">
+              <label for="authPassword">Пароль</label>
+              <input type="password" id="authPassword" name="password" autocomplete="current-password" required />
+            </div>
+            <button class="auth-submit" type="submit" id="authSubmit">Войти</button>
+            <p class="auth-hint" id="authHint">
+              Тестовый доступ: <strong>admin@ya.ru</strong> / <strong>admin</strong>
+            </p>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <script src="assets/scripts/auth.js" type="module"></script>
+  </body>
+</html>
